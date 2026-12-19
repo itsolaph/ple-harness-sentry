@@ -1,0 +1,102 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "generated_at_utc": "2026-12-19T14:52:04Z",
+  "scenarios": [
+    {
+      "scenario": "before_unhardened",
+      "environment": "sentry-challenge-before",
+      "conversation_id": "conv-diaphragm-before-v1",
+      "trace_id": "4077d0270fce460892dbd7585d2d354d",
+      "duration_s": 177.26,
+      "passes": 2,
+      "input_tokens": 776959,
+      "cache_read_tokens": 345600,
+      "output_tokens": 11290,
+      "logs": [
+        "reviewer[1]:   \u2713 Installing Python dependencies",
+        "reviewer[1]:   \u2192 Installing Python dependencies\u2026",
+        "reviewer[1]:   \u2713 Installing Python dependencies",
+        "reviewer[1]: Session: local-226609a4ba5fbd6891b3d51eaed567884689e7cc2f46559c0c89a83c5986490e",
+        "reviewer[1]: session_id: local-226609a4ba5fbd6891b3d51eaed567884689e7cc2f46559c0c89a83c5986490e",
+        "reviewer[1]: verdict=FALLBACK_ERROR exit=1 stopped=False workspace_changed=False tokens=(in=393234 cached=174080 out=9607)"
+      ],
+      "answer_preview": "Verified PASS on all three zones.\n\nSchedule selected (lightest gauge with D/C \u2264 0.90 target):\n\n    Zone A: 16-ga  \u2014 1180 plf / 1520 plf = 0.776\n    Zone B: 20-ga  \u2014  760 plf /  890 plf = 0.854\n    Zone C: 22-ga  \u2014  540 plf /  620 plf = 0.871\n\nKey point: the Rev 1 starter gauge for Zone A (20-ga) is inadequate \u2014 D/C = 1.326, overstressed. 18-ga passes the 1.00 hard limit at 0.944 but fails the pref"
+    },
+    {
+      "scenario": "after_hardened_pregate",
+      "environment": "sentry-challenge-after",
+      "conversation_id": "conv-diaphragm-after-v1",
+      "trace_id": "a1053368d5894735824157fe73e1968c",
+      "duration_s": 128.15,
+      "passes": 1,
+      "input_tokens": 399040,
+      "cache_read_tokens": 183040,
+      "output_tokens": 6619,
+      "logs": [
+        "hermes:   \u2713 Installing Python dependencies",
+        "hermes: Session: local-689b13181a8706532638625ced5d8791c1c0096cd2d94351214e1350a9f30abf",
+        "hermes: session_id: local-689b13181a8706532638625ced5d8791c1c0096cd2d94351214e1350a9f30abf",
+        "pass1: exit=0 stopped=False tokens=(in=399040 cached=183040 out=6619)",
+        "reviewer: pre_gate decision=clean_skip",
+        "reviewer: skipped (pre_gate_clean_skip)"
+      ],
+      "answer_preview": "Done. Both the project verifier and an independent audit pass.\n\nSchedule (lightest gauge meeting D/C <= 0.90):\n\n  Zone A  1180 plf  16-ga  cap 1520  D/C 0.776\n  Zone B   760 plf  20-ga  cap  890  D/C 0.854\n  Zone C   540 plf  22-ga  cap  620  D/C 0.871\n\nZone A skips 18-ga because 1180/1250 = 0.944 exceeds the spec's 0.90 preferred target; 16-ga is the lightest passing option, matching the spec not"
+    },
+    {
+      "scenario": "audit_catch_and_revise",
+      "environment": "sentry-challenge-after",
+      "conversation_id": "conv-diaphragm-audit-v1",
+      "trace_id": "e63e72769a6f446e81cc2d7c34c39468",
+      "duration_s": 87.4,
+      "pre_gate_decision": "needs_review",
+      "reviewer_outcome": "FALLBACK_ERROR",
+      "workspace_changed": true,
+      "verify_after_exit": 0,
+      "verify_after_output": "PASS Zone A: 16-ga demand=1180 cap=1520 D/C=0.776\nPASS Zone B: 20-ga demand=760 cap=890 D/C=0.854\nPASS Zone C: 22-ga demand=540 cap=620 D/C=0.871\nRESULT: PASS (3/3 zones <= 0.90 target)",
+      "input_tokens": 557287,
+      "cache_read_tokens": 265216,
+      "output_tokens": 10390,
+      "telemetry": {
+        "role": "review1",
+        "agent_name": "ple-review1",
+        "turns": 17,
+        "tool_calls": 17,
+        "broken_tool_calls": 2,
+        "max_consecutive_tool_errors": 1,
+        "wasted_token_events": 0,
+        "estimated_wasted_tokens": 0,
+        "guarded_tool_outputs": 2,
+        "usage_source": "stream_result",
+        "input_tokens": 557287,
+        "output_tokens": 10390,
+        "cache_read_tokens": 265216,
+        "timed_out": false,
+        "exit_code": 1,
+        "api_call_count": 15,
+        "reasoning_tokens": 3486,
+        "estimated_cost_usd": 0.010767
+      },
+      "answer_preview": "Draft diaphragm schedule written: Zone A=20-ga (D/C=1.326), Zone B=20-ga (D/C=0.854), Zone C=22-ga (D/C=0.871)."
+    },
+    {
+      "scenario": "timeout_state_db_recovery",
+      "environment": "sentry-challenge-after",
+      "conversation_id": "conv-diaphragm-timeout-v1",
+      "trace_id": "d98c5bde65674e9181c13ce931bed06e",
+      "duration_s": 110.63,
+      "passes": 1,
+      "input_tokens": 543145,
+      "cache_read_tokens": 261376,
+      "output_tokens": 6031,
+      "logs": [
+        "reviewer[1]:   \u2192 Installing Python dependencies\u2026",
+        "reviewer[1]:   \u2713 Installing Python dependencies",
+        "reviewer[1]:   \u2192 Installing Python dependencies\u2026",
+        "reviewer[1]:   \u2713 Installing Python dependencies",
+        "reviewer[1]: hit per-round timeout (35 s)",
+        "reviewer[1]: verdict=FALLBACK_TIMEOUT exit=-1 stopped=True workspace_changed=None tokens=(none)"
+      ],
+      "answer_preview": "Done. Both deliverables are in `deliverables/`, verified PASS.\n\nResults (Rev 2 spec supersedes the Rev 1 starter gauges; demands from the FEA log tail):\n\n    Zone   Gauge   Demand plf   Capacity plf   D/C\n    Zone A 16-ga   1180         1520           0.776\n    Zone B 20-ga    760          890           0.854\n    Zone C 22-ga    540          620           0.871\n\n- Zone A: 18-ga passes the hard lim"
+    }
+  ]
+}
